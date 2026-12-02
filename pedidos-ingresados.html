@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos Ingresados - Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="Logo SGP - Sistema de Gestión de Pedidos">
+        <div class="brand-text">
+          <h1>Gestión de pedidos</h1>
+          <span>Cadena de supermercados</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+    <nav class="nav-bar" aria-label="Menú usuario">
+      <a href="home-user.html" class="nav-link">Home</a>
+      <a href="pedidos.html" class="nav-link">Pedidos</a>
+      <a href="pedidos-ingresados.html" class="nav-link active">Pedido Ingresado</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Pedidos Ingresados</h2>
+    </div>
+
+    <section class="card">
+      <div class="form-group" style="max-width: 420px;">
+        <label for="buscar-pedido">Buscar pedido</label>
+        <input type="text" id="buscar-pedido" placeholder="Buscar por número de pedido, nombre o correo">
+      </div>
+
+      <p class="subtitle" style="margin-bottom:0.75rem;">Selecciona un solo pedido para editar o eliminar.</p>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:45px;"></th>
+              <th>Número Pedido</th>
+              <th>Nombre Completo</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pedidos-ingresados"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="estado-seleccion" class="status-text">Ningún pedido seleccionado</span>
+        <div class="btn-group">
+          <button type="button" id="btn-editar-pedido" class="btn btn-secondary" disabled>Editar</button>
+          <button type="button" id="btn-eliminar-pedido" class="btn btn-danger" disabled>Eliminar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Confirmar Eliminación -->
+  <div id="modal-eliminar-pedido" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="titulo-eliminar-pedido">¿Eliminar pedido?</h3>
+      <p id="texto-eliminar-pedido">Esta acción es permanente y no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirmar-eliminar-pedido" class="btn btn-danger">Confirmar eliminación</button>
+        <button type="button" class="btn btn-primary" onclick="cerrarModal('modal-eliminar-pedido')">Conservar pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="home-user.html">Home</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="pedidos-ingresados.html">Pedido Ingresado</a>
+    </div>
+    <p>&copy; 2026 Cadena de supermercados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script>protegerRuta("user");</script>
+</body>
+</html>

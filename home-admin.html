@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Administrador - Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="Logo SGP - Sistema de Gestión de Pedidos">
+        <div class="brand-text">
+          <h1>Gestión de pedidos</h1>
+          <span>Cadena de supermercados</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+    <nav class="nav-bar" aria-label="Menú administrador">
+      <a href="home-admin.html" class="nav-link active">Home</a>
+      <a href="productos.html" class="nav-link">Productos</a>
+      <a href="procesamiento.html" class="nav-link">Procesamiento de Pedido</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="card welcome-card">
+      <span class="badge-rol">Sesión de administrador</span>
+      <h2>Bienvenido, <span id="nombre-usuario">Administrador</span></h2>
+      <p class="subtitle">Selecciona una función para continuar con tu gestión.</p>
+    </section>
+
+    <h3 class="section-title">Accesos disponibles</h3>
+    <div class="cards-grid">
+      <article class="card action-card">
+        <div>
+          <h3>Productos</h3>
+          <p>Consulta el catálogo, actualiza los datos de los artículos y administra su estado de disponibilidad.</p>
+        </div>
+        <div class="action-card-footer">
+          <a href="productos.html" class="btn btn-primary">Ir a Productos</a>
+        </div>
+      </article>
+
+      <article class="card action-card">
+        <div>
+          <h3>Procesamiento de Pedido</h3>
+          <p>Selecciona un pedido, revisa su detalle y registra el visto bueno antes de enviarlo al área correspondiente.</p>
+        </div>
+        <div class="action-card-footer">
+          <a href="procesamiento.html" class="btn btn-primary">Procesar pedidos</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="home-admin.html">Home</a>
+      <a href="productos.html">Productos</a>
+      <a href="procesamiento.html">Procesamiento de Pedido</a>
+    </div>
+    <p>&copy; 2026 Cadena de supermercados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>protegerRuta("admin");</script>
+</body>
+</html>

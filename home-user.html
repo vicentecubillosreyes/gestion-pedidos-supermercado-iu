@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Usuario - Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="Logo SGP - Sistema de Gestión de Pedidos">
+        <div class="brand-text">
+          <h1>Gestión de pedidos</h1>
+          <span>Cadena de supermercados</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+    <nav class="nav-bar" aria-label="Menú usuario">
+      <a href="home-user.html" class="nav-link active">Home</a>
+      <a href="pedidos.html" class="nav-link">Pedidos</a>
+      <a href="pedidos-ingresados.html" class="nav-link">Pedido Ingresado</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section class="card welcome-card">
+      <span class="badge-rol">Sesión de usuario</span>
+      <h2>Bienvenido, <span id="nombre-usuario">Usuario</span></h2>
+      <p class="subtitle">Selecciona una función para continuar con tu gestión.</p>
+    </section>
+
+    <h3 class="section-title">Accesos disponibles</h3>
+    <div class="cards-grid">
+      <article class="card action-card">
+        <div>
+          <h3>Pedidos</h3>
+          <p>Ingresa los datos del cliente, selecciona los productos y envía un nuevo pedido.</p>
+        </div>
+        <div class="action-card-footer">
+          <a href="pedidos.html" class="btn btn-primary">Ingresar pedido</a>
+        </div>
+      </article>
+
+      <article class="card action-card">
+        <div>
+          <h3>Pedido Ingresado</h3>
+          <p>Consulta tus pedidos ingresados y selecciona un registro para editarlo o eliminarlo.</p>
+        </div>
+        <div class="action-card-footer">
+          <a href="pedidos-ingresados.html" class="btn btn-primary">Ver pedidos</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="home-user.html">Home</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="pedidos-ingresados.html">Pedido Ingresado</a>
+    </div>
+    <p>&copy; 2026 Cadena de supermercados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>protegerRuta("user");</script>
+</body>
+</html>

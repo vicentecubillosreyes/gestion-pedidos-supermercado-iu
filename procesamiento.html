@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procesamiento de Pedido - Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/logo.jpg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="Logo SGP - Sistema de Gestión de Pedidos">
+        <div class="brand-text">
+          <h1>Gestión de pedidos</h1>
+          <span>Cadena de supermercados</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+    <nav class="nav-bar" aria-label="Menú administrador">
+      <a href="home-admin.html" class="nav-link">Home</a>
+      <a href="productos.html" class="nav-link">Productos</a>
+      <a href="procesamiento.html" class="nav-link active">Procesamiento de Pedido</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Procesamiento de Pedido</h2>
+    </div>
+
+    <!-- PASO 1: Selección de pedido -->
+    <section id="paso-1" class="card">
+      <h3 class="section-title">Paso 1: Seleccionar pedido</h3>
+      <div class="form-group" style="max-width: 420px;">
+        <label for="buscar-proc">Buscar pedido</label>
+        <input type="text" id="buscar-proc" placeholder="Buscar por número de pedido o cliente">
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:45px;"></th>
+              <th>Número Pedido</th>
+              <th>Cliente</th>
+              <th>Total</th>
+              <th>Visto Bueno (V°B°)</th>
+              <th>Área Asignada</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-procesamiento"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="estado-sel-proc" class="status-text">Ningún pedido seleccionado</span>
+        <button type="button" id="btn-ir-paso-2" class="btn btn-primary" disabled>Revisar y Procesar</button>
+      </div>
+    </section>
+
+    <!-- PASO 2: Revisión, V°B° y derivación -->
+    <section id="paso-2" class="card hidden">
+      <div class="page-header">
+        <h3 id="titulo-paso-2" class="section-title" style="margin-bottom:0;">Paso 2: Revisión del Pedido</h3>
+        <button type="button" id="btn-volver-paso-1" class="btn btn-secondary">Volver al listado</button>
+      </div>
+
+      <div id="info-cliente-proc" class="info-grid"></div>
+
+      <div class="table-container" style="margin-bottom: 1.25rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Valor Unitario</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-detalle-proc"></tbody>
+        </table>
+      </div>
+
+      <div class="total-bar">
+        <span>Total del Pedido:</span>
+        <span id="total-proc">$ 0</span>
+      </div>
+
+      <form id="form-procesar">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="select-vb">Visto Bueno (V°B°)</label>
+            <select id="select-vb" required>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Aprobado">Aprobado</option>
+              <option value="Rechazado">Rechazado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="select-area">Área de destino</label>
+            <select id="select-area" required>
+              <option value="">-- Seleccione área --</option>
+              <option value="Bodega y Preparación">Bodega y Preparación</option>
+              <option value="Despacho a Domicilio">Despacho a Domicilio</option>
+              <option value="Facturación y Cobranza">Facturación y Cobranza</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success">Guardar y Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="home-admin.html">Home</a>
+      <a href="productos.html">Productos</a>
+      <a href="procesamiento.html">Procesamiento de Pedido</a>
+    </div>
+    <p>&copy; 2026 Cadena de supermercados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/procesamiento.js"></script>
+  <script>protegerRuta("admin");</script>
+</body>
+</html>

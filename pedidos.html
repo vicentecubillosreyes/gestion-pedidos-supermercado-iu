@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vista de Pedidos - Gestión de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="Logo SGP - Sistema de Gestión de Pedidos">
+        <div class="brand-text">
+          <h1>Gestión de pedidos</h1>
+          <span>Cadena de supermercados</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger" onclick="cerrarSesion()">Cerrar sesión</button>
+    </div>
+    <nav class="nav-bar" aria-label="Menú usuario">
+      <a href="home-user.html" class="nav-link">Home</a>
+      <a href="pedidos.html" class="nav-link active">Pedidos</a>
+      <a href="pedidos-ingresados.html" class="nav-link">Pedido Ingresado</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h2 id="titulo-vista-pedidos">Vista de Pedidos</h2>
+    </div>
+
+    <section class="card">
+      <form id="form-pedido" novalidate>
+        <h3 class="section-title">Datos del Cliente</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cliente-nombre">Nombre completo</label>
+            <input type="text" id="cliente-nombre" placeholder="Ingrese nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label for="cliente-run">RUN</label>
+            <input type="text" id="cliente-run" placeholder="12.345.678-K" required>
+          </div>
+          <div class="form-group">
+            <label for="cliente-telefono">Teléfono</label>
+            <input type="tel" id="cliente-telefono" placeholder="+56987654321" required>
+          </div>
+          <div class="form-group">
+            <label for="cliente-correo">Correo electrónico</label>
+            <input type="email" id="cliente-correo" placeholder="nombre@correo.cl" required>
+          </div>
+          <div class="form-group">
+            <label for="cliente-direccion">Dirección</label>
+            <input type="text" id="cliente-direccion" placeholder="Calle, número y comuna" required>
+          </div>
+        </div>
+
+        <div class="detalle-header">
+          <h3 class="section-title" style="margin-bottom:0;">Detalle Pedido</h3>
+          <div class="btn-group">
+            <button type="button" id="btn-agregar-fila" class="btn btn-success">+ Agregar fila</button>
+            <button type="button" id="btn-eliminar-fila" class="btn btn-danger">Eliminar fila</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Cantidad</th>
+                <th>Producto (escriba mín. 3 letras)</th>
+                <th style="width:140px;">Valor unitario</th>
+                <th style="width:140px;">Valor venta</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-detalle"></tbody>
+          </table>
+        </div>
+
+        <div class="total-bar">
+          <span>Total:</span>
+          <span id="total-pedido">$ 0</span>
+        </div>
+
+        <div class="form-actions btn-group">
+          <button type="button" id="btn-borrar-form" class="btn btn-danger">Borrar</button>
+          <button type="submit" id="btn-enviar-pedido" class="btn btn-primary">Enviar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Campos Vacíos / Inválidos -->
+  <div id="modal-campos" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Campos vacíos o inválidos</h3>
+      <p id="texto-modal-campos">No se puede enviar el pedido porque hay campos obligatorios vacíos o con formato incorrecto.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="cerrarModal('modal-campos')">Revisar campos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Borrar Formulario -->
+  <div id="modal-borrar" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Borrar Formulario</h3>
+      <p>¿Estás seguro de que deseas borrar el formulario? Todos los datos ingresados se perderán y esta acción no se puede deshacer.</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirmar-borrar" class="btn btn-danger">Borrar</button>
+        <button type="button" class="btn btn-primary" onclick="cerrarModal('modal-borrar')">Conservar datos</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="home-user.html">Home</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="pedidos-ingresados.html">Pedido Ingresado</a>
+    </div>
+    <p>&copy; 2026 Cadena de supermercados. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script>protegerRuta("user");</script>
+</body>
+</html>
